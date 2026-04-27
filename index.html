@@ -1,0 +1,245 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html>
+<head>
+  <title>for you 💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ffe6f0, #fff);
+      text-align: center;
+    }
+
+    .page {
+      display: none;
+      height: 100vh;
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    .active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      color: #ff4d88;
+      margin-bottom: 20px;
+    }
+
+    /* 🎁 Gift */
+    .gift {
+      width: 150px;
+      height: 150px;
+      background: #ff4d88;
+      border-radius: 20px;
+      position: relative;
+      cursor: pointer;
+      margin: 20px auto;
+    }
+
+    .gift:before, .gift:after {
+      content: "";
+      position: absolute;
+      background: white;
+    }
+
+    .gift:before {
+      width: 20px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .gift:after {
+      height: 20px;
+      width: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* 📸 GALLERY GRID */
+    .gallery {
+      display: none;
+      grid-template-columns: repeat(2, 120px);
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .gallery img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    /* 🔘 buttons */
+    .btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .yes {
+      background: #ff4d88;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+      position: absolute;
+    }
+
+    .letter {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    #popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      display: none;
+      z-index: 10;
+    }
+
+    #overlay {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.3);
+      display: none;
+      top: 0;
+      left: 0;
+      z-index: 5;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+
+  <h1>HELLO BHONDU SINGH</h1>
+
+  <div class="gift" onclick="openGift()"></div>
+
+  <!-- 📸 MULTI IMAGE GALLERY -->
+  <div class="gallery" id="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+  </div>
+
+  <button class="btn yes" id="next1" onclick="go(2)" style="display:none;">
+    next ➡️
+  </button>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+  <div class="letter">
+    Bhodnu Singh,<br><br>
+
+    you’re honestly thoda sa awesome, ridiculously beautiful, and very very mean 😒  
+    but I still like spending time with you…<br><br>
+
+    I had to recreate this letter because I lost the original one.
+  </div>
+
+  <button class="btn yes" onclick="go(3)">next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+  <h1>will you go out with me tomorrow? 😳</h1>
+
+  <button class="btn yes" onclick="yes()">fuck yess 😌</button>
+  <button class="btn no" id="noBtn">sorry i'm busy 🙄</button>
+
+</div>
+
+<!-- POPUP -->
+<div id="overlay"></div>
+
+<div id="popup">
+  <p id="msg"></p>
+  <button onclick="closePopup()">ok 💖</button>
+</div>
+
+<script>
+
+function go(page){
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page"+page).classList.add("active");
+}
+
+/* 🎁 GIFT OPENS GALLERY */
+function openGift(){
+  document.getElementById("gallery").style.display = "grid";
+  document.getElementById("next1").style.display = "inline-block";
+}
+
+/* 😳 YES BUTTON */
+function yes(){
+  show("I KNEW IT 😭💖 see you tomorrow 🌷");
+}
+
+/* 💌 POPUP */
+function show(text){
+  document.getElementById("msg").innerText = text;
+  document.getElementById("popup").style.display = "block";
+  document.getElementById("overlay").style.display = "block";
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display = "none";
+  document.getElementById("overlay").style.display = "none";
+}
+
+/* 😈 RUNAWAY BUTTON */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", move);
+noBtn.addEventListener("click", move);
+
+function move(){
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 80);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  show("use your brain a little harder 😒");
+}
+
+</script>
+
+</body>
+</html></pre>
+        </body>
+    </html>
